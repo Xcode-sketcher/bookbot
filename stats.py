@@ -21,3 +21,11 @@ def count_words_in_book(text):
                 char_counts[char] = 1
     return char_counts
     
+def sort_char_counts(char_counts):
+    char_list = []
+    for char, num in char_counts.items():
+        if char.isalpha():
+            char_list.append({"char": char, "count": num})
+
+    char_list.sort(key=lambda item: item["count"], reverse=True)
+    return char_list
